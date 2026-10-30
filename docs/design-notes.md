@@ -19,16 +19,18 @@ Minu olulisemad põhimõtted praegu, tähtsuse järjekorras. Uuenda seda loetelu
 1.intuitiivsus
 2.kiirus
 3.Tähelepanu hoidmine
+See osa jäi samaks seminaris 2*
 
 ---
 
-## Seminar 1 – esimene vastus
+## Seminar 2 – Teine vastus
 
 Kirjutatud seminari alguses, enne arutelu.
 
 | Mis on oluline | Miks ma nii arvan |
-|kasutajaliideses tähtsaim on intuitiivsus|Sest kui see puudub siis kasutaja ei taha kasutada talle antud programmi|
-| | |
+|----------------|-------------------|
+| Kasutajaliideses on tähtsaim intuitiivsus | Sest kui see puudub, siis kasutaja ei taha talle antud programmi kasutada. |
+| Oluline on ka Elementide vähesus mida parasjagu kuvatakse | Sest kui inimaju on ülekoormatud siis kaob tahe kasutada talle antud rakendust. |
 
 ## Seminar 1 – pärast tunniplaani analüüsi ja kodutööd
 
