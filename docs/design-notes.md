@@ -4,9 +4,11 @@
 
 See on minu arenev vastus kursuse läbivale küsimusele. Täiendan seda pärast iga seminari ja kodutööd. Vanu punkte ei kustuta – kui mõte muutub, märgin selle alla "Mis muutus".
 
+- 29.10.2026 - loomise alguses on eelnevalt vaja kaardistada/omale selgeks teha mis on kasutaja vajadused antud keskkonnas või üldse mis on kasutaja ülesanne ja mis võiks olla kõige kiirem viis lahendada kasutaja mure või probleem
+
 **Nimi: Joonas Tamme**
 **Projekti repo: Kasutajaliideste disain**
-**Figma fail:**
+**Figma fail: ROT**
 
 ---
 
