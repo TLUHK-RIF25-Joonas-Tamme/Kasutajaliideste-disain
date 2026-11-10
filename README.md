@@ -1,0 +1,1 @@
+Figma vaatamise link -> https://www.figma.com/design/YQEV4mKKma9tICLwHaUcvy/Tunniplaan---Joonas-Tamme?m=auto&t=IA7Fx6RFjJM3H38h-1
