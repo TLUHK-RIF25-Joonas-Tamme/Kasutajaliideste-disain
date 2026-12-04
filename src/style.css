@@ -1,11 +1,18 @@
+/* KLD-26S-0011 – Figma disainisüsteemiga seotud tunniplaan. */
+/* Fondi veebilaadimine; ühenduse puudumisel kasutatakse varufonti. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "./styles/tokens.css";
+
 /* ==========================================
-   COMMIT 2 – ÜLDINE KUJUNDUS
+   ÜLDINE KUJUNDUS
    ========================================== */
 
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #101536;
-  background-color: #fbfaff;
+  font-family: var(--body-font-family);
+  font-size: var(--body-size-md);
+  font-weight: var(--body-font-style);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,19 +25,7 @@
 body {
   margin: 0;
   min-width: 320px;
-
-  background:
-    radial-gradient(
-      circle at top left,
-      #eee3ff 0,
-      transparent 300px
-    ),
-    radial-gradient(
-      circle at bottom right,
-      #f9e0f0 0,
-      transparent 300px
-    ),
-    #fbfaff;
+  background-color: var(--color-surface-page);
 }
 
 button {
@@ -43,78 +38,71 @@ button {
   flex-shrink: 0;
 }
 
-
 /* ==========================================
-   COMMIT 2 – LEHE PAIGUTUS
+   LEHE PAIGUTUS
    ========================================== */
 
 .page {
-  width: min(1500px, 100%);
+  width: min(1440px, 100%);
   margin: 0 auto;
-  padding: 32px 40px 60px;
+  padding: var(--space-8) var(--space-12) var(--space-12);
 }
 
-
 /* ==========================================
-   COMMIT 2 – PÄIS
+   PÄIS
    ========================================== */
 
 .header {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 32px;
-
-  margin-bottom: 40px;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: var(--space-4);
 }
 
 .brand .icon {
-  width: 42px;
-  height: 42px;
-  color: #5935ab;
+  width: 32px;
+  height: 32px;
+  color: var(--color-action-active);
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 38px;
-  font-weight: 700;
-  letter-spacing: -1px;
+  font-family: var(--title-font-family);
+  font-size: var(--title-size-lg);
+  font-weight: var(--title-font-style);
+  line-height: 1.25;
 }
 
 .group {
   display: flex;
   align-items: center;
-  gap: 12px;
-
-  padding-left: 28px;
-  border-left: 2px solid #e1ddf4;
-
-  font-size: 21px;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-border-default);
+  font-size: var(--body-size-md);
 }
 
 .group strong {
-  padding: 10px 18px;
-
-  color: #21165b;
-  background-color: #e4ddff;
-
-  border-radius: 14px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-primary);
+  background-color: var(--color-action-subtle);
+  border-radius: var(--radius-md);
 }
 
-
 /* ==========================================
-   COMMIT 2 – VAATEVALIKU NUPUD
+   VAATEVALIKU NUPUD
    ========================================== */
 
 .view-buttons {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
   margin-left: auto;
 }
 
@@ -122,71 +110,62 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-2);
 
-  min-width: 135px;
-  min-height: 58px;
+  min-width: 108px;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
 
-  padding: 12px 18px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-primary);
 
-  border: 2px solid #e1def2;
-  border-radius: 14px;
-
-  background-color: #ffffff;
-  color: #35416e;
-
-  font-size: 19px;
-  font-weight: 600;
-
-  opacity: 1;
+  font-family: var(--label-font-family);
+  font-size: var(--label-size-md);
+  font-weight: var(--label-font-style);
+  opacity: var(--opacity-enabled);
   cursor: default;
 }
 
 .view-buttons button.active {
-  background-color: #6038b2;
-  border-color: #6038b2;
-  color: white;
+  background-color: var(--color-action-active);
+  border-color: var(--color-action-active);
+  color: var(--color-text-on-action);
 }
 
 .view-buttons .icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 
-
 /* ==========================================
-   COMMIT 2 – NÄDALA NAVIGATSIOON
+   NÄDALA NAVIGATSIOON
    ========================================== */
 
 .week-navigation {
   display: flex;
   align-items: center;
-  gap: 14px;
-
-  min-height: 80px;
-  padding: 14px 18px;
-
-  margin-bottom: 24px;
-
-  background-color: #f0efff;
-  border-radius: 20px;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+  background-color: var(--color-surface-navigation);
+  border-radius: var(--radius-lg);
 }
 
 .arrow-button {
   display: flex;
   align-items: center;
   justify-content: center;
-
-  width: 50px;
-  height: 50px;
-
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
   border: none;
-  border-radius: 12px;
-
-  background-color: #ddd7ff;
-  color: #21165b;
-
-  opacity: 1;
+  border-radius: var(--radius-md);
+  background-color: var(--color-action-subtle);
+  color: var(--color-icon-default);
+  opacity: var(--opacity-enabled);
   cursor: default;
 }
 
@@ -194,159 +173,137 @@ button {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
-
-  padding: 14px 20px;
-
-  background-color: white;
-  border: 1px solid #e1def2;
-  border-radius: 12px;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
 }
 
 .week-info strong {
-  font-size: 19px;
+  font-size: var(--label-size-md);
+  font-weight: var(--label-font-style);
 }
 
 .week-info span {
-  padding-left: 24px;
-  border-left: 2px solid #e1def2;
-
-  color: #35416e;
-  font-size: 17px;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--body-size-md);
 }
 
-
 /* ==========================================
-   COMMIT 2 – TUNNIPLAANI PAIGUTUS
+   TUNNIPLAANI PAIGUTUS
    ========================================== */
 
 .timetable {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .day-section {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 24px;
-
-  padding: 20px;
-
-  background-color: white;
-
-  border: 1px solid #e3e0f5;
-  border-radius: 24px;
-
-  box-shadow: 0 8px 24px rgba(48, 35, 100, 0.07);
+  grid-template-columns: 222px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
 }
 
-
 /* ==========================================
-   COMMIT 2 – KUUPÄEVA KAART
+   KUUPÄEVA KAART
    ========================================== */
 
 .day-date {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
-  padding: 28px;
-
-  background-color: #f5f1ff;
-  border-radius: 18px;
+  padding: var(--space-6);
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius-lg);
 }
 
 .day-date h2 {
-  margin: 0 0 8px;
-
-  font-size: 26px;
-  font-weight: 700;
+  margin: 0 0 var(--space-2);
+  font-family: var(--title-font-family);
+  font-size: var(--title-size-md);
+  font-weight: var(--title-font-style);
 }
 
 .date-number {
-  font-size: 60px;
-  font-weight: 700;
+  font-family: var(--display-font-family);
+  font-size: var(--display-size-date);
+  font-weight: var(--display-font-style);
   line-height: 1.1;
-
-  color: #6038b2;
+  color: var(--color-text-accent);
 }
 
 .date-month {
-  margin-top: 6px;
-
-  font-size: 19px;
-  color: #35416e;
+  margin-top: var(--space-1);
+  font-size: var(--body-size-md);
+  color: var(--color-text-secondary);
 }
 
-
 /* ==========================================
-   COMMIT 2 – TUNDIDE LOEND
+   TUNDIDE LOEND
    ========================================== */
 
 .lesson-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-
+  gap: var(--space-3);
   padding: 0;
   margin: 0;
-
   list-style: none;
 }
 
 .lesson-row {
   display: grid;
-  grid-template-columns: 175px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: var(--space-4);
 }
 
 .lesson-time {
   display: flex;
   align-items: center;
   justify-content: center;
-
-  padding: 16px;
-
-  background-color: #f3f0ff;
-  border-radius: 14px;
-
-  color: #35416e;
-  font-size: 17px;
-  font-weight: 600;
-
+  padding: var(--space-4);
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--label-font-family);
+  font-size: var(--label-size-md);
+  font-weight: var(--label-font-style);
   white-space: nowrap;
 }
 
-
 /* ==========================================
-   COMMIT 2 – TUNNIKAARDID
+   TUNNIKAARDID
    ========================================== */
 
 .lesson-card {
   display: flex;
   align-items: center;
-  gap: 20px;
-
-  min-height: 88px;
+  gap: var(--space-4);
+  min-height: 106px;
   min-width: 0;
-
-  padding: 16px 22px;
-
-  border-radius: 16px;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
 }
 
 .lesson-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
 }
 
 .lesson-icon .icon {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
 }
 
 .lesson-info {
@@ -355,100 +312,88 @@ button {
 }
 
 .lesson-info h3 {
-  margin: 0 0 6px;
-
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.3;
-
+  margin: 0 0 var(--space-1);
+  font-family: var(--card-font-family);
+  font-size: var(--card-size-title);
+  font-weight: var(--card-font-style);
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .subject-code {
-  font-weight: 400;
+  font-weight: var(--body-font-style);
 }
 
 .lesson-info p {
   margin: 0;
-
-  color: #46577b;
-  font-size: 17px;
+  color: var(--color-text-secondary);
+  font-size: var(--body-size-sm);
 }
 
 .lesson-amount {
   display: flex;
   align-items: center;
   justify-content: center;
-
-  width: 44px;
-  height: 44px;
-
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-
-  background-color: rgba(255, 255, 255, 0.8);
-  border-radius: 14px;
-
-  font-size: 21px;
-  font-weight: 700;
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-md);
+  font-family: var(--label-font-family);
+  font-size: var(--label-size-md);
+  font-weight: var(--label-font-style);
 }
 
-
 /* ==========================================
-   COMMIT 2 – ÕPPEAINETE VÄRVID
+   ÕPPEAINETE VÄRVID
    ========================================== */
 
 .green {
-  background-color: #dff6ee;
+  background-color: var(--color-surface-subject-green);
 }
-
 .green .lesson-icon {
-  color: #00a875;
+  color: var(--color-icon-subject-green);
 }
 
 .blue {
-  background-color: #d9f1ff;
+  background-color: var(--color-surface-subject-blue);
 }
-
 .blue .lesson-icon {
-  color: #0095d5;
+  color: var(--color-icon-subject-blue);
 }
 
 .orange {
-  background-color: #ffebda;
+  background-color: var(--color-surface-subject-orange);
 }
-
 .orange .lesson-icon {
-  color: #e88700;
+  color: var(--color-icon-subject-orange);
 }
 
 .pink {
-  background-color: #ffe0eb;
+  background-color: var(--color-surface-subject-pink);
 }
-
 .pink .lesson-icon {
-  color: #dc477a;
+  color: var(--color-icon-subject-pink);
 }
 
 .purple {
-  background-color: #e5e0ff;
+  background-color: var(--color-surface-subject-purple);
 }
-
 .purple .lesson-icon {
-  color: #6038b2;
+  color: var(--color-icon-subject-purple);
 }
-
 
 /* ==========================================
-   COMMIT 2 – TAHVELARVUTI VAADE
+   TAHVELARVUTI VAADE
    ========================================== */
 
 @media (max-width: 1100px) {
   .page {
-    padding: 24px;
+    padding: var(--space-6);
   }
 
   .header {
-    gap: 24px;
+    gap: var(--space-4);
   }
 
   .view-buttons {
@@ -463,11 +408,11 @@ button {
 
   .day-section {
     grid-template-columns: 180px minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .day-date {
-    padding: 20px;
+    padding: var(--space-4);
   }
 
   .lesson-row {
@@ -475,139 +420,159 @@ button {
   }
 }
 
-
 /* ==========================================
-   COMMIT 2 – MOBIILIVAADE
+   MOBIILIVAADE: 320 px JA SUUREMAD
    ========================================== */
 
 @media (max-width: 700px) {
   .page {
-    padding: 18px 12px 40px;
+    padding: var(--space-6) var(--space-4) var(--space-8);
   }
 
   .header {
-    gap: 18px;
-    margin-bottom: 24px;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .brand {
+    width: 100%;
+    gap: var(--space-3);
   }
 
   .brand h1 {
-    font-size: 30px;
+    font-size: var(--title-size-lg);
   }
 
   .brand .icon {
-    width: 34px;
-    height: 34px;
+    width: 24px;
+    height: 24px;
   }
 
   .group {
+    width: 100%;
     padding-left: 0;
     border-left: none;
   }
 
   .view-buttons {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: var(--space-2);
+    margin-left: 0;
   }
 
   .view-buttons button {
-    flex-direction: column;
-    gap: 4px;
-
     min-width: 0;
-    min-height: 60px;
-
-    padding: 8px 2px;
-
-    font-size: 13px;
+    min-height: 48px;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-2);
+    font-size: var(--label-size-sm);
   }
 
   .view-buttons .icon {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 
   .week-navigation {
-    gap: 8px;
-    padding: 10px;
+    gap: var(--space-2);
+    padding: var(--space-3);
   }
 
   .arrow-button {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
   }
 
   .week-info {
-    gap: 6px;
-    padding: 10px;
-
     flex: 1;
     min-width: 0;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border: none;
   }
 
   .week-info strong {
-    font-size: 14px;
+    font-size: var(--body-size-sm);
+    overflow-wrap: anywhere;
   }
 
   .week-info span {
+    width: 100%;
     padding-left: 0;
     border-left: none;
-    font-size: 13px;
+    font-size: var(--body-size-sm);
   }
 
   .day-section {
-    grid-template-columns: 1fr;
-    gap: 14px;
-
-    padding: 12px;
-    border-radius: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-3);
   }
 
   .day-date {
-    padding: 14px 18px;
+    padding: var(--space-6);
   }
 
   .day-date h2 {
-    font-size: 22px;
+    font-size: var(--title-size-md);
   }
 
   .date-number {
-    font-size: 44px;
+    font-size: var(--display-size-date);
   }
 
   .lesson-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
   }
 
   .lesson-time {
     justify-content: flex-start;
-    padding: 10px 14px;
-    font-size: 15px;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    font-size: var(--label-size-sm);
   }
 
+  /* Mobiilne tunnikaart sarnaneb Figma LessonCardMobile komponendiga. */
   .lesson-card {
-    gap: 12px;
-    padding: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon amount"
+      "info info";
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 0;
+    padding: var(--space-4);
   }
 
-  .lesson-icon .icon {
-    width: 28px;
-    height: 28px;
+  .lesson-icon {
+    grid-area: icon;
+    justify-self: start;
+  }
+
+  .lesson-info {
+    grid-area: info;
+    width: 100%;
   }
 
   .lesson-info h3 {
-    font-size: 16px;
+    font-size: var(--card-size-title);
+    overflow-wrap: break-word;
   }
 
   .lesson-info p {
-    font-size: 14px;
+    font-size: var(--body-size-sm);
   }
 
   .lesson-amount {
-    width: 36px;
-    height: 36px;
-    font-size: 17px;
+    grid-area: amount;
+    justify-self: end;
+    width: 40px;
+    height: 40px;
+    font-size: var(--label-size-md);
   }
 }

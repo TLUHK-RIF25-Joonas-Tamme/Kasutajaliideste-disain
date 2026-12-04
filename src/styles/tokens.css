@@ -1,0 +1,123 @@
+/*
+ * Tunniplaani disainitokenid.
+ * Figma: "Tunniplaan - Joonas Tamme" > Local variables.
+ * Nimede vastavus: Figma code syntax (WEB) -> CSS custom property.
+ * Figma Color Tokens: Light; Typography Tokens: Desktop/Mobile.
+ */
+
+:root {
+  /* Color Primitives */
+  --color-white: #ffffff;
+  --color-purple-600: #6038b2;
+  --color-purple-100: #e4ddff;
+  --color-lavender-50: #fbfaff;
+  --color-lavender-100: #f3f0ff;
+  --color-lavender-200: #f0efff;
+  --color-lavender-300: #e5e0ff;
+  --color-navy-950: #101536;
+  --color-slate-700: #35416e;
+  --color-gray-200: #e1def2;
+  --color-green-100: #dff6ee;
+  --color-blue-100: #d9f1ff;
+  --color-orange-100: #ffebda;
+  --color-pink-100: #ffe0eb;
+  --color-green-700: #00a584;
+  --color-blue-700: #028cca;
+  --color-orange-700: #dd8600;
+  --color-pink-700: #d73980;
+  --color-purple-700: #6540b8;
+
+  /* Color Tokens — Light. Aliased to primitives. */
+  --color-surface-page: var(--color-lavender-50);
+  --color-surface-card: var(--color-white);
+  --color-surface-subtle: var(--color-lavender-100);
+  --color-surface-navigation: var(--color-lavender-200);
+  --color-surface-subject-green: var(--color-green-100);
+  --color-surface-subject-blue: var(--color-blue-100);
+  --color-surface-subject-orange: var(--color-orange-100);
+  --color-surface-subject-pink: var(--color-pink-100);
+  --color-surface-subject-purple: var(--color-lavender-300);
+  --color-text-primary: var(--color-navy-950);
+  --color-text-secondary: var(--color-slate-700);
+  --color-text-on-action: var(--color-white);
+  --color-text-accent: var(--color-purple-600);
+  --color-action-active: var(--color-purple-600);
+  --color-action-subtle: var(--color-purple-100);
+  --color-border-default: var(--color-gray-200);
+  --color-border-accent: var(--color-purple-600);
+  --color-icon-default: var(--color-navy-950);
+  --color-icon-on-action: var(--color-white);
+  --color-icon-subject-green: var(--color-green-700);
+  --color-icon-subject-blue: var(--color-blue-700);
+  --color-icon-subject-orange: var(--color-orange-700);
+  --color-icon-subject-pink: var(--color-pink-700);
+  --color-icon-subject-purple: var(--color-purple-700);
+
+  /* Spacing */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Typography Primitives */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+  --font-size-5xl: 48px;
+  --font-family-body: "Inter", Arial, sans-serif;
+  /* Figmas on font-style tekst (Regular/Medium/Semi Bold/Bold).
+     CSS-is vastavad neile arvulised font-weight väärtused. */
+  --font-style-regular: 400;
+  --font-style-medium: 500;
+  --font-style-semibold: 600;
+  --font-style-bold: 700;
+
+  /* Typography Tokens — Desktop */
+  --title-font-family: var(--font-family-body);
+  --title-font-style: var(--font-style-bold);
+  --title-size-lg: var(--font-size-3xl);
+  --title-size-md: var(--font-size-2xl);
+  --display-font-family: var(--font-family-body);
+  --display-font-style: var(--font-style-bold);
+  --display-size-date: var(--font-size-5xl);
+  --body-font-family: var(--font-family-body);
+  --body-font-style: var(--font-style-regular);
+  --body-size-md: var(--font-size-base);
+  --body-size-sm: var(--font-size-sm);
+  --label-font-family: var(--font-family-body);
+  --label-font-style: var(--font-style-semibold);
+  --label-size-md: var(--font-size-base);
+  --label-size-sm: var(--font-size-sm);
+  --card-font-family: var(--font-family-body);
+  --card-font-style: var(--font-style-semibold);
+  --card-size-title: var(--font-size-lg);
+
+  /* Opacity — Figmas 100% ja 45%; CSS-is 1 ja 0.45 */
+  --opacity-enabled: 1;
+  --opacity-disabled: 0.45;
+}
+
+/* Typography Tokens — Mobile (Figma Mobile mood). */
+@media (max-width: 600px) {
+  :root {
+    --title-size-lg: var(--font-size-2xl);
+    --title-size-md: var(--font-size-xl);
+    --display-size-date: var(--font-size-4xl);
+    --card-size-title: var(--font-size-base);
+  }
+}
