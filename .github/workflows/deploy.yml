@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - '3-kld-26s-0012-ülesanne-kas-lahendus-töötab-tähtaeg-08122026-kell-0900'
+      - '*kld-26s-0012*'
       - '*KLD-26S-0012*'
 
   workflow_dispatch:
