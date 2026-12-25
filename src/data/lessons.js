@@ -1,9 +1,7 @@
 // RIF 2 tunniplaan, 46. nädal. Iga õppepäev sisaldab oma tundide loendit.
 export const timetable = [
   {
-    day: "Neljapäev",
-    date: "12.",
-    month: "november 2026",
+    date: "2026-11-12",
     lessons: [
       {
         time: "10:00–13:15",
@@ -26,9 +24,7 @@ export const timetable = [
     ],
   },
   {
-    day: "Reede",
-    date: "13.",
-    month: "november 2026",
+    date: "2026-11-13",
     lessons: [
       {
         time: "10:00–13:15",

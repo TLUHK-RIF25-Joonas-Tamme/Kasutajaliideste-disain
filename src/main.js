@@ -62,14 +62,109 @@ function renderLesson(lesson) {
   `;
 }
 
+// Prototüübis on "Täna" alati 12. november 2026.
+const demoToday = new Date("2026-11-12T00:00:00");
+
+function addDays(date, count) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + count);
+  return result;
+}
+
+function formatDate(date) {
+  return date.toLocaleDateString("et-EE", {
+    day: "numeric",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
+function weekday(date) {
+  const name = date.toLocaleDateString("et-EE", {
+    weekday: "long",
+  });
+
+  return name[0].toUpperCase() + name.slice(1);
+}
+
+function monthYear(date) {
+  return date.toLocaleDateString("et-EE", {
+    month: "long",
+    year: "numeric",
+  });
+}
+
+// ISO nädala aasta määrab selle nädala neljapäev.
+function weekNumber(monday) {
+  const thursday = addDays(monday, 3);
+
+  const firstDay = new Date(
+    thursday.getFullYear(),
+    0,
+    1
+  );
+
+  const days = Math.round(
+    (thursday - firstDay) / 86400000
+  );
+
+  return Math.floor(days / 7) + 1;
+}
+
+// Valitud vaate ajavahemiku arvutamine.
+function getPeriod(view) {
+  if (view === "today" || view === "tomorrow") {
+    const date =
+      view === "today"
+        ? demoToday
+        : addDays(demoToday, 1);
+
+    return {
+      start: date,
+      end: date,
+      label: weekday(date),
+    };
+  }
+
+  if (view === "month") {
+    const year = demoToday.getFullYear();
+    const month = demoToday.getMonth();
+
+    const start = new Date(year, month, 1);
+    const end = new Date(year, month + 1, 0);
+
+    return {
+      start,
+      end,
+      label: monthYear(start),
+    };
+  }
+
+  // Nädal algab esmaspäeval ja lõpeb pühapäeval.
+  const daysSinceMonday = (demoToday.getDay() + 6) % 7;
+
+  const start = addDays(demoToday, -daysSinceMonday);
+  const end = addDays(start, 6);
+
+  return {
+    start,
+    end,
+    label: `${weekNumber(start)}. nädal`,
+  };
+}
+
+// Õppepäeva kaardi genereerimine.
 function renderDay(day) {
+  const date = new Date(`${day.date}T00:00:00`);
+
   return `
     <section class="day-section">
       <div class="day-date">
-        <h2>${day.day}</h2>
-        <span class="date-number">${day.date}</span>
-        <span class="date-month">${day.month}</span>
+        <h2>${weekday(date)}</h2>
+        <span class="date-number">${date.getDate()}.</span>
+        <span class="date-month">${monthYear(date)}</span>
       </div>
+
       <ol class="lesson-list">
         ${day.lessons.map(renderLesson).join("")}
       </ol>
@@ -77,43 +172,149 @@ function renderDay(day) {
   `;
 }
 
-// Esialgu kuvame sama nädalavaadet nagu enne andmete eraldamist.
+// Loome päise ja nupud ainult ühe korra,
+// et fookus jääks valitud nupule.
 document.querySelector("#app").innerHTML = `
   <main class="page">
+
     <header class="header">
+
       <div class="brand">
         ${getIcon("calendar")}
         <h1>Tunniplaan</h1>
       </div>
+
       <div class="group">
         <span>Kursus:</span>
         <strong>RIF 2</strong>
       </div>
+
       <nav class="view-buttons" aria-label="Tunniplaani vaade">
-        <button type="button" disabled>${getIcon("calendar")} Täna</button>
-        <button type="button" disabled>${getIcon("calendar")} Homme</button>
-        <button type="button" class="active" aria-current="page" disabled>
-          ${getIcon("calendar")} Nädal
+
+        <button type="button" data-view="today">
+          ${getIcon("calendar")}
+          Täna
         </button>
-        <button type="button" disabled>${getIcon("calendar")} Kuu</button>
+
+        <button type="button" data-view="tomorrow">
+          ${getIcon("calendar")}
+          Homme
+        </button>
+
+        <button type="button" data-view="week">
+          ${getIcon("calendar")}
+          Nädal
+        </button>
+
+        <button type="button" data-view="month">
+          ${getIcon("calendar")}
+          Kuu
+        </button>
+
       </nav>
+
     </header>
 
     <div class="week-navigation">
-      <button class="arrow-button" type="button" aria-label="Eelmine nädal" disabled>
+
+      <button
+        class="arrow-button"
+        type="button"
+        aria-label="Eelmine periood"
+        disabled
+      >
         ${getIcon("left")}
       </button>
-      <div class="week-info">
-        <strong>9.11.2026 – 15.11.2026</strong>
-        <span>46. nädal</span>
+
+      <div
+        class="week-info"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <strong></strong>
+        <span></span>
       </div>
-      <button class="arrow-button" type="button" aria-label="Järgmine nädal" disabled>
+
+      <button
+        class="arrow-button"
+        type="button"
+        aria-label="Järgmine periood"
+        disabled
+      >
         ${getIcon("right")}
       </button>
+
     </div>
 
-    <div class="timetable">
-      ${timetable.map(renderDay).join("")}
-    </div>
+    <div class="timetable"></div>
+
   </main>
 `;
+
+// Kasutajaliidese elementide leidmine.
+const viewButtons = document.querySelectorAll(
+  ".view-buttons button"
+);
+
+const periodDates = document.querySelector(
+  ".week-info strong"
+);
+
+const periodLabel = document.querySelector(
+  ".week-info span"
+);
+
+const timetableContainer = document.querySelector(
+  ".timetable"
+);
+
+// Valitud vaate kuvamine.
+function showView(view) {
+  const { start, end, label } = getPeriod(view);
+
+  // Kuvame ainult valitud ajavahemiku õppepäevad.
+  const visibleDays = timetable.filter((day) => {
+    const date = new Date(`${day.date}T00:00:00`);
+
+    return (
+      date >= start &&
+      date <= end &&
+      day.lessons.length > 0
+    );
+  });
+
+  // Aktiivse nupu esiletõstmine.
+  viewButtons.forEach((button) => {
+    const isActive = button.dataset.view === view;
+
+    button.classList.toggle("active", isActive);
+
+    button.setAttribute(
+      "aria-pressed",
+      String(isActive)
+    );
+  });
+
+  // Kuupäeva või ajavahemiku uuendamine.
+  periodDates.textContent =
+    start.getTime() === end.getTime()
+      ? formatDate(start)
+      : `${formatDate(start)} – ${formatDate(end)}`;
+
+  periodLabel.textContent = label;
+
+  // Tunniplaani sisu uuendamine.
+  timetableContainer.innerHTML = visibleDays.length
+    ? visibleDays.map(renderDay).join("")
+    : "<p>Sellel ajavahemikul tunde ei ole.</p>";
+}
+
+// Vaatevaliku nuppude sündmuste kuulamine.
+viewButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    showView(button.dataset.view);
+  });
+});
+
+// Lehe avamisel kuvatakse vaikimisi nädalavaade.
+showView("week");
