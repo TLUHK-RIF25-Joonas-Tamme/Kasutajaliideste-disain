@@ -120,3 +120,44 @@ Enne lõplikku esitamist tuleb kontrollida ka värvikontrastsust ja seda, kas ak
 - [Kujundussuund B](directions/b.md)
 - Figma fail „Tunniplaan – Joonas Tamme“, lehed `05 UI-kit` ja `06 Main view`.
 - Veebirakenduse failid `src/styles/tokens.css` ja `src/style.css`.
+
+
+
+---
+
+## Otsus 3 – Figma ja GitHubi sünkroonimise viis
+
+**Kuupäev:** 02.01.2027  
+**Staatus:** Osaliselt teostatud  
+**Teema:** Figma Code Layeri ühendamine GitHubi haruga
+
+### Kontekst
+
+Ülesande käigus oli vaja kontrollida, kas muudatused liiguvad GitHubi ja Figma vahel mõlemas suunas. Figma Code Layer avas GitHubi haru `3-kld-26s-0012-code-layer`, kuid Figma poolelt tehtud muudatuse otse GitHubi saatmine ei õnnestunud. Organisatsiooni Figma GitHubi rakendus polnud lubatud ja mul puudus selle lubamiseks vajalik administraatoriõigus.
+
+### Otsus ja põhjendus
+
+Otsustasin kontrollida GitHubist Figmasse jõudmist käsitsi fetchimise ja merge'imisega. See võimaldas näha, kas GitHubi harus tehtud muudatus jõuab Figma Code Layeri failidesse ka siis, kui automaatne kahepoolne ühendus ei tööta.
+
+GitHubi harus lisasin faili `src/style.css` kontrollkommentaari. Figma tõi uuenduse sisse ning pärast merge'i oli kommentaar Figma Code Layeris nähtav. GitHubi jätsin koodi allikaks. Figma kohalik haru jäi GitHubi harust nelja commit'i võrra ette ja sellest harust midagi GitHubi ei pushitud.
+
+### Tulemus
+
+GitHubist Figmasse jõudis muudatus käsitsi. Figma otsepushimine jäi õiguste puudumise tõttu tegemata, seega automaatne kahepoolne sünkroonimine ei tööta.
+
+| Commit | Kontekst |
+|---|---|
+| `aed17c6` | GitHubi harus lisati faili `src/style.css` kommentaar `/* Sync check: GitHub → Figma */`. |
+| `1911b68` | GitHubi muudatus ühendati Figma tööruumi kohalikku harusse ning kommentaar muutus Figma Code Layeris nähtavaks. |
+| `e74b5d0` | Figma Make lisas `.figma/make/mise.toml` faili. Push ebaõnnestus ja commit jäi Figma tööruumi. |
+
+### AI kasutamine
+
+Kasutasin Figma Code Layeri AI-koodiagenti haru seisundi kontrollimiseks, GitHubi uuenduse fetchimiseks ja kohaliku haruga ühendamiseks. Kontrollisin tulemust commit'i info ja koodifaili diff'i põhjal. AI ei saanud muudatust GitHubi pushida, sest organisatsiooni Figma GitHubi rakendus polnud lubatud.
+
+### Seotud dokumendid ja tõendid
+
+- [Figma ja koodi sünkroonimine](figma-code-sync.md)
+- [Disainimärkmed](design-notes.md)
+- GitHubi commit `aed17c6` ja Figma kohaliku merge'i commit `1911b68`.
+- Kuvatõmmised Figma Code Layerist ja GitHubi commit'ist.
