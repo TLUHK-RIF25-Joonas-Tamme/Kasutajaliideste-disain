@@ -67,6 +67,8 @@ Kirjutatud seminari alguses, enne arutelu.
 | 11.11.2026 – esimene teostus | Sain aru, et kujunduspildi loomine ja töötava kasutajaliidese tegemine on erinevad ülesanded. | Vite-projekti loomisel tuli arvestada sellega, millised elemendid on päriselt funktsionaalsed ja millised on esialgu ainult visuaalsed. |
 | 01.12.2026 – disainisüsteemi loomine | Sain aru, et lisaks kasutajaliidese välimusele on oluline selle süsteemne ülesehitus. | Figma muutujate, komponentide ja Auto Layouti kasutamine näitas, kuidas samu kujunduselemente saab hallata ja kasutada erinevates vaadetes. |
 | 01.12.2026 – Figma ja CSS-i ühendamine | Sain aru, et disainisüsteem peab olema järjepidev nii Figmas kui ka koodis. | CSS-tokenite kasutamine võimaldas siduda veebirakenduse värvid, tekstid ja vahed Figma muutujatega. |
+| 25.12.2026 – kasutajatest | Sain aru, et kasutajaliidese hindamiseks ei piisa ainult enda hinnangust. Testijad leidsid 12. ja 13. novembri tunnid kiiresti, kuid järgmise nädala ja eelmise kuu ülesanded ei olnud väikese näidisandmestiku tõttu lahendatavad. Kaks testijat nimetasid aktiivseks kuuvaate ja üks nädalavaate. | Testimine tõi välja nii andmestiku piiratuse kui ka selle, et aktiivse vaate tõlgendust tuleb kasutajatega kontrollida. |
+| 02.01.2027 – Figma ja GitHubi ühenduse kontroll | Sain aru, et koodi olemasolu Figmas ei tõenda iseenesest muudatuste sünkroonimist. GitHubi muudatus jõudis Figmasse pärast käsitsi fetchimist ja merge'imist, kuid Figma otsepushimine ei õnnestunud. | Figma GitHubi rakendus polnud organisatsioonis lubatud ning mul puudus selle lubamiseks vajalik administraatoriõigus. |
 
 ---
 
@@ -173,3 +175,11 @@ Minu jaoks oli kõige olulisem uus tähelepanek see, et **hea kasutajaliides ei 
 - ChatGPT Figma plugina abil loodud ja kontrollitud disainisüsteem.
 
 ---
+
+## Kodutöö – kasutajatest ja Figma–GitHubi ühenduse kontroll
+
+Kasutajatestis leidsid testijad 12. ja 13. novembri tunnid enda sõnul kiiresti. Samas ei saanud nad lahendada järgmise nädala ega eelmise kuu ülesandeid, sest näidisandmestikus olid tunnid ainult neil kahel kuupäeval. See näitas, et testimiseks peab tunniplaan sisaldama piisavalt andmeid eri päevade ja ajavahemike kohta. Testijate vastused aktiivse vaate kohta erinesid: kaks nimetasid kuuvaadet ja üks nädalavaadet. See tähendas vaid seda, et testimise käigus oli üks kasutaja valinud nädala vaate, kui esitasin küsimuse.
+
+Kontrollisin ka Figma Code Layeri ja GitHubi vahelist ühendust. GitHubi harus lisatud kommentaar jõudis Figmasse pärast haru fetchimist ja käsitsi merge'imist. See näitas, et GitHubist Figmasse saab muudatuse tuua, kuid sünkroonimine ei toimunud automaatselt. Figma poolelt tehtud push ebaõnnestus, sest organisatsiooni Figma GitHubi rakendus polnud lubatud ja mul puudus vajalik administraatoriõigus.
+
+See töö muutis mu arusaama sellest, mida tähendab toimiv kasutajaliides ja töövoog. Lahendust tuleb kontrollida päris kasutajatega ning tehnilist ühendust tuleb tõendada konkreetse muudatusega, mis jõuab ühest keskkonnast teise. Praeguse hetkel põhjal jäi Figma ja GitHubi ühendus osaliseks.
