@@ -120,3 +120,15 @@ Enne lõplikku esitamist tuleb kontrollida ka värvikontrastsust ja seda, kas ak
 - [Kujundussuund B](directions/b.md)
 - Figma fail „Tunniplaan – Joonas Tamme“, lehed `05 UI-kit` ja `06 Main view`.
 - Veebirakenduse failid `src/styles/tokens.css` ja `src/style.css`.
+
+
+
+## Kasutajatesti valik ja meetod
+
+Valisin kolm testijat, sest nad sobivad lähteülesande kasutajate hulka ning kasutavad tunniplaani või teisi veebirakendusi. Testijate seas oli praegune ja endisi üliõpilasi. Testimisel kasutas üks inimene telefoni ja kaks arvutit, nii sain vaadata lahendust mõlemal seadmetüübil.
+
+Kasutasin etteantud ülesannetega kasutajatesti ja palusin testijatel oma mõtteid valjusti kirjeldada. Valisin selle meetodi, et näha, kas nad märkavad aktiivset vaadet ja leiavad tunnid ilma minu juhendamiseta. Ülesanded lugesin kõigile ette samas sõnastuses.
+
+## AI kasutamine
+
+Kasutasin ChatGPT-d vaadete vahetamise ja tunniplaani navigeerimise koodi koostamisel ning testikava sõnastamisel. Käivitasin rakenduse arenduskeskkonnas, kontrollisin ehitust ja avaldasin lehe. Kasutajatestid tegin ise ning dokumenteerisin testijate vastused.
