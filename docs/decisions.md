@@ -161,3 +161,12 @@ Kasutasin Figma Code Layeri AI-koodiagenti haru seisundi kontrollimiseks, GitHub
 - [Disainimärkmed](design-notes.md)
 - GitHubi commit `aed17c6` ja Figma kohaliku merge'i commit `1911b68`.
 - Kuvatõmmised Figma Code Layerist ja GitHubi commit'ist.
+## Kasutajatesti valik ja meetod
+
+Valisin kolm testijat, sest nad sobivad lähteülesande kasutajate hulka ning kasutavad tunniplaani või teisi veebirakendusi. Testijate seas oli praegune ja endisi üliõpilasi. Testimisel kasutas üks inimene telefoni ja kaks arvutit, nii sain vaadata lahendust mõlemal seadmetüübil.
+
+Kasutasin etteantud ülesannetega kasutajatesti ja palusin testijatel oma mõtteid valjusti kirjeldada. Valisin selle meetodi, et näha, kas nad märkavad aktiivset vaadet ja leiavad tunnid ilma minu juhendamiseta. Ülesanded lugesin kõigile ette samas sõnastuses.
+
+## AI kasutamine
+
+Kasutasin ChatGPT-d vaadete vahetamise ja tunniplaani navigeerimise koodi koostamisel ning testikava sõnastamisel. Käivitasin rakenduse arenduskeskkonnas, kontrollisin ehitust ja avaldasin lehe. Kasutajatestid tegin ise ning dokumenteerisin testijate vastused.
